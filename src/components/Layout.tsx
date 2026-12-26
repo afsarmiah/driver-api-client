@@ -1,4 +1,6 @@
 import { Outlet } from 'react-router';
+import { Container } from '@mui/material';
+
 import Header from './Header';
 
 export default function Layout() {
@@ -7,8 +9,10 @@ export default function Layout() {
       <header>
         <Header />
       </header>
-      <main>
-        <Outlet />
+      <main style={{ minBlockSize: '100dvh' }}>
+        <Container maxWidth="lg">
+          <Outlet />
+        </Container>
       </main>
     </>
   );

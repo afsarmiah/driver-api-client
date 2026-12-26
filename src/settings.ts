@@ -1,0 +1,3 @@
+const DRIVERS_API_ENDPOINT = import.meta.env.VITE_DRIVERS_API_ENDPOINT;
+
+export { DRIVERS_API_ENDPOINT };

@@ -1,9 +1,9 @@
 import { createTheme } from '@mui/material/styles';
 
-
 export const theme = createTheme({
   typography: {
-    fontFamily: 'Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+    fontFamily:
+      'Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
   },
   palette: {
     primary: {

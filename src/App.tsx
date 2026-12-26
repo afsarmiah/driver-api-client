@@ -3,8 +3,6 @@ import { createBrowserRouter, RouterProvider } from 'react-router';
 import { ThemeProvider, CssBaseline } from '@mui/material';
 
 import '@fontsource/plus-jakarta-sans';
-
-
 import theme from './theme';
 
 import Home from './pages/Home';
@@ -30,12 +28,14 @@ const router = createBrowserRouter([
         path: 'update/:id',
         Component: Update,
       },
+  
+    ],
+    
+  },
       {
         path: '*',
         Component: NotFound,
       },
-    ],
-  },
 ]);
 
 function App() {
