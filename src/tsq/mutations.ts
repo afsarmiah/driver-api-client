@@ -6,9 +6,7 @@ export const useAdd = () => {
 
   return useMutation({
     mutationFn: addDriver,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['drivers'] });
-    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['drivers'] }),
   });
 };
 

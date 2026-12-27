@@ -1,5 +1,7 @@
 import { NavLink } from 'react-router';
 
+import { CircularProgress } from '@mui/material';
+
 import {
   Table,
   TableBody,
@@ -17,9 +19,11 @@ import {
 import type { UserListProps } from '../types/types';
 
 export default function UserList({
-  drivers = [],
+  drivers,
   deleteHandler,
+  deletingId,
 }: UserListProps) {
+  
   return (
     <>
       <Typography
@@ -56,6 +60,9 @@ export default function UserList({
           </TableHead>
           <TableBody>
             {drivers.map((driver) => {
+              const isDeleting = deletingId === driver._id;
+              console.log('isDeleting', isDeleting);
+
               return (
                 <TableRow key={driver._id}>
                   <TableCell sx={{ fontWeight: 600 }}>
@@ -98,6 +105,11 @@ export default function UserList({
                           deleteHandler(driver._id);
                         }}
                         variant="contained"
+                        startIcon={
+                          isDeleting ? (
+                            <CircularProgress size={16} color="inherit" />
+                          ) : null
+                        }
                         sx={{
                           fontWeight: 600,
                           textTransform: 'none',
@@ -106,7 +118,7 @@ export default function UserList({
                           borderRadius: 2.5,
                         }}
                       >
-                        Delete
+                        {isDeleting ? 'Deleting...' : 'Delete'}
                       </Button>
                     </Box>
                   </TableCell>

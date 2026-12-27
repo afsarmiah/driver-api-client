@@ -7,15 +7,18 @@ import UserList from '../components/UserList';
 
 export default function Home() {
   const { data, isPending, isError, error } = useDrivers();
-    const deleteMutation = useDelete();
+
+  const seeDrivers = useDrivers();
+  console.log('seeDrivers', seeDrivers);
+  const deleteMutation = useDelete();
 
   console.log('data', data);
 
-  console.log('deleteMutation',deleteMutation)
-
-  const deleteHandler = (id:string) => {
-    deleteMutation.mutate(id)
+  const deleteHandler = (id: string) => {
+    deleteMutation.mutate(id);
   };
+  console.log('deleteMutation', deleteMutation);
+  console.log('variables', deleteMutation.variables);
 
   if (isPending) {
     return (
@@ -43,5 +46,20 @@ export default function Home() {
     );
   }
 
-  return <UserList drivers={data} deleteHandler={deleteHandler} />;
+  return (
+    <>
+      {deleteMutation.isError && (
+        <Alert severity="error">
+          Could not delete: {deleteMutation.error.message}
+        </Alert>
+      )}
+      <UserList
+        drivers={data}
+        deleteHandler={deleteHandler}
+        deletingId={
+          deleteMutation.isPending ? deleteMutation.variables : undefined
+        }
+      />
+    </>
+  );
 }
