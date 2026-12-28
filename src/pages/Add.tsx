@@ -10,7 +10,7 @@ export default function Add() {
   const navigate = useNavigate();
   const addMutation = useAdd();
 
-  console.log('addMutation', addMutation);
+  // console.log('addMutation', addMutation);
 
   const submitHandler = (data: DriverFormValues) => {
     addMutation.mutate(data, {

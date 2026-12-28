@@ -15,9 +15,7 @@ export const useUpdate = () => {
 
   return useMutation({
     mutationFn: updateDriver,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['drivers'] });
-    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['drivers'] }),
   });
 };
 

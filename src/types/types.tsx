@@ -39,6 +39,11 @@ type AddFormProps = {
   isPending: boolean;
 };
 
+// type UpdateFormProps = {
+//   driver: Driver
+//   submitHandler: (data: DriverFormValues) => void | Promise<void>;
+// }
+
 export type {
   Driver,
   DriverInput,

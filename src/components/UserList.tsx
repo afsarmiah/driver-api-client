@@ -61,7 +61,7 @@ export default function UserList({
           <TableBody>
             {drivers.map((driver) => {
               const isDeleting = deletingId === driver._id;
-              console.log('isDeleting', isDeleting);
+              // console.log('isDeleting', isDeleting);
 
               return (
                 <TableRow key={driver._id}>

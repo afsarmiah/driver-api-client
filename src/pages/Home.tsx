@@ -8,8 +8,8 @@ import UserList from '../components/UserList';
 export default function Home() {
   const { data, isPending, isError, error } = useDrivers();
 
-  const seeDrivers = useDrivers();
-  console.log('seeDrivers', seeDrivers);
+  // const seeDrivers = useDrivers();
+  // console.log('seeDrivers', seeDrivers);
   const deleteMutation = useDelete();
 
   console.log('data', data);
@@ -17,8 +17,8 @@ export default function Home() {
   const deleteHandler = (id: string) => {
     deleteMutation.mutate(id);
   };
-  console.log('deleteMutation', deleteMutation);
-  console.log('variables', deleteMutation.variables);
+  // console.log('deleteMutation', deleteMutation);
+  // console.log('variables', deleteMutation.variables);
 
   if (isPending) {
     return (
