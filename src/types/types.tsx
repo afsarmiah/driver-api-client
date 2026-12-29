@@ -15,7 +15,7 @@ type DriverInput = Omit<Driver, '_id'>;
 interface UserListProps {
   drivers: Driver[];
   deleteHandler: (id: string) => void;
-  deletingId?: string;
+  deletingId: string | undefined;
 }
 
 type UpdateDriverArgs = { id: Driver['_id']; data: DriverInput };

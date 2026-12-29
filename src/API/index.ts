@@ -24,7 +24,7 @@ export const addDriver = async (data: DriverInput): Promise<Driver> => {
   console.log('addrepsonse', response, response.text);
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch drivers (${response.status})`);
+    throw new Error(`Failed to add driver (${response.status})`);
   }
 
   return response.json();
@@ -45,7 +45,7 @@ export const updateDriver = async ({
   console.log('updateresponse', response, response.text);
 
   if (!response.ok) {
-    throw new Error(await response.json());
+    throw new Error(`Failed to update driver (${response.status})`);
   }
 
   return await response.json();
@@ -56,7 +56,7 @@ export async function deleteDriver(id: Driver['_id']): Promise<void> {
     method: 'DELETE',
   });
 
-  console.log('deleteresponse', response, response.text);
+  console.log('deleteresponse', response);
 
   if (!response.ok) {
     throw new Error(`Failed to delete driver (${response.status})`);

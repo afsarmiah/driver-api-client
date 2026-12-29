@@ -15,7 +15,6 @@ import NotFound from './pages/NotFound';
 import Layout from './components/Layout';
 
 const queryClient = new QueryClient();
-// console.log('queryClient', queryClient);
 
 const router = createBrowserRouter([
   {
