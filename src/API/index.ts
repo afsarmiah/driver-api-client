@@ -4,7 +4,7 @@ import type { Driver, DriverInput, UpdateDriverArgs } from '../types/types';
 
 export const fetchDrivers = async (): Promise<Driver[]> => {
   const response = await fetch(DRIVERS_API_ENDPOINT);
-  console.log('fetchresponse', response, response.text);
+  // console.log('fetchresponse', response, response.text);
 
   if (!response.ok) {
     throw new Error(`Failed to fetch drivers (${response.status})`);
@@ -21,7 +21,7 @@ export const addDriver = async (data: DriverInput): Promise<Driver> => {
     },
     body: JSON.stringify(data),
   });
-  console.log('addrepsonse', response, response.text);
+  // console.log('addrepsonse', response, response.text);
 
   if (!response.ok) {
     throw new Error(`Failed to add driver (${response.status})`);
@@ -42,7 +42,7 @@ export const updateDriver = async ({
     body: JSON.stringify(data),
   });
 
-  console.log('updateresponse', response, response.text);
+  // console.log('updateresponse', response, response.text);
 
   if (!response.ok) {
     throw new Error(`Failed to update driver (${response.status})`);
@@ -56,7 +56,7 @@ export async function deleteDriver(id: Driver['_id']): Promise<void> {
     method: 'DELETE',
   });
 
-  console.log('deleteresponse', response);
+  // console.log('deleteresponse', response);
 
   if (!response.ok) {
     throw new Error(`Failed to delete driver (${response.status})`);

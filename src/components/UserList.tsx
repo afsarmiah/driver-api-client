@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router';
-
-import { CircularProgress } from '@mui/material';
+import { useState } from 'react';
 
 import {
   Table,
@@ -14,16 +13,40 @@ import {
   Typography,
   Button,
   Avatar,
+  CircularProgress,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogContentText,
+  DialogActions,
 } from '@mui/material';
 
-import type { UserListProps } from '../types/types';
+import type { UserListProps, Driver } from '../types/types';
 
 export default function UserList({
   drivers,
   deleteHandler,
   deletingId,
 }: UserListProps) {
-  
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [selectedDriver, setSelectedDriver] = useState<Driver | null>(null);
+
+  const openDeleteDialog = (driver: Driver) => {
+    setSelectedDriver(driver);
+    setIsDialogOpen(true);
+  };
+
+  const closeDeleteDialog = () => {
+    setIsDialogOpen(false);
+  };
+
+  const confirmDelete = () => {
+    if (selectedDriver) {
+      deleteHandler(selectedDriver._id);
+    }
+    setIsDialogOpen(false);
+  };
+
   return (
     <>
       <Typography
@@ -100,7 +123,27 @@ export default function UserList({
                       >
                         Edit
                       </Button>
+
                       <Button
+                        onClick={() => openDeleteDialog(driver)}
+                        variant="contained"
+                        startIcon={
+                          isDeleting ? (
+                            <CircularProgress size={16} color="inherit" />
+                          ) : null
+                        }
+                        sx={{
+                          fontWeight: 600,
+                          textTransform: 'none',
+                          color: 'error.main',
+                          backgroundColor: 'primary.dangersoft',
+                          borderRadius: 2.5,
+                        }}
+                      >
+                        {isDeleting ? 'Deleting...' : 'Delete'}
+                      </Button>
+
+                      {/* <Button
                         onClick={() => {
                           deleteHandler(driver._id);
                         }}
@@ -119,7 +162,7 @@ export default function UserList({
                         }}
                       >
                         {isDeleting ? 'Deleting...' : 'Delete'}
-                      </Button>
+                      </Button> */}
                     </Box>
                   </TableCell>
                 </TableRow>
@@ -128,6 +171,28 @@ export default function UserList({
           </TableBody>
         </Table>
       </TableContainer>
+
+      <Dialog
+        open={isDialogOpen}
+        onClose={closeDeleteDialog}
+        aria-labelledby="delete-dialog-title"
+      >
+        <DialogTitle id="delete-dialog-title">Delete driver?</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            {selectedDriver
+              ? `${selectedDriver.firstname} ${selectedDriver.lastname}`
+              : 'This driver'}{' '}
+            will be permanently removed. This cannot be undone.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={closeDeleteDialog}>Cancel</Button>
+          <Button onClick={confirmDelete} color="error" variant="contained">
+            Delete
+          </Button>
+        </DialogActions>
+      </Dialog>
     </>
   );
 }

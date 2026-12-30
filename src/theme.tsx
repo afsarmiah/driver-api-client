@@ -1,5 +1,16 @@
 import { createTheme } from '@mui/material/styles';
 
+declare module '@mui/material/styles' {
+  interface PaletteColor {
+    mainsoft?: string;
+    dangersoft?: string;
+  }
+  interface SimplePaletteColorOptions {
+    mainsoft?: string;
+    dangersoft?: string;
+  }
+}
+
 export const theme = createTheme({
   typography: {
     fontFamily:
@@ -9,7 +20,7 @@ export const theme = createTheme({
     primary: {
       main: '#0b6e4f',
       mainsoft: '#e4f3ec',
-      danger: '#b42318',
+
       dangersoft: '#fef0ee',
     },
     background: {
