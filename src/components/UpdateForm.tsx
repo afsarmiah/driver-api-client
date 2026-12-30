@@ -6,18 +6,23 @@ import { Typography, Container, Button, CircularProgress } from '@mui/material';
 import FormRow from './FormRow';
 
 import {
-  type DriverFormUpdateInput,
-  type DriverFormUpdateValues,
   DriverFormSchema,
+  type DriverFormInput,
+  type DriverFormValues,
+  type UpdateFormProps,
 } from '../types/types';
 
-export default function UpdateForm({ driver, submitHandler, isPending }) {
+export default function UpdateForm({
+  driver,
+  submitHandler,
+  isPending,
+}: UpdateFormProps) {
   const {
     handleSubmit,
     reset,
     control,
-    formState: { isValid, isDirty, isSubmitting },
-  } = useForm<DriverFormUpdateInput, unknown, DriverFormUpdateValues>({
+    formState: { isValid, isDirty },
+  } = useForm<DriverFormInput, unknown, DriverFormValues>({
     resolver: zodResolver(DriverFormSchema),
     mode: 'onChange',
     defaultValues: driver,
@@ -34,7 +39,7 @@ export default function UpdateForm({ driver, submitHandler, isPending }) {
           Update Driver
         </Typography>
         <Typography sx={{ color: '#4b6159', marginBlockEnd: 3 }}>
-          Fill in the details below to create a new user.
+          Fill in the details below to update a driver.
         </Typography>
 
         <form onSubmit={handleSubmit(submitHandler)}>
@@ -80,10 +85,10 @@ export default function UpdateForm({ driver, submitHandler, isPending }) {
 
           <FormRow>
             <Button
-              type="reset"
+              type="button"
               variant="contained"
               disabled={!isDirty}
-              onClick={reset}
+              onClick={() => reset()}
               sx={{
                 fontWeight: 600,
                 textTransform: 'none',
@@ -97,7 +102,7 @@ export default function UpdateForm({ driver, submitHandler, isPending }) {
             <Button
               type="submit"
               variant="contained"
-              disabled={!isDirty || !isValid || isSubmitting}
+              disabled={!isDirty || !isValid || isPending}
               startIcon={
                 isPending ? (
                   <CircularProgress size={16} color="inherit" />

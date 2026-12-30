@@ -8,10 +8,10 @@ import UserList from '../components/UserList';
 export default function Home() {
   const { data, isPending, isError, error } = useDrivers();
 
-  console.log('datafromhomepage', data);
+  // console.log('datafromhomepage', data);
 
   const deleteMutation = useDelete();
-  console.log('deletemutationfromhomepage', deleteMutation);
+  // console.log('deletemutationfromhomepage', deleteMutation);
 
   const deleteHandler = (id: string) => {
     deleteMutation.mutate(id);

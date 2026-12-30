@@ -18,7 +18,7 @@ interface UserListProps {
   deletingId: string | undefined;
 }
 
-type UpdateDriverArgs = { id: Driver['_id']; data: DriverInput };
+type UpdateDriverArgs = { id: Driver['_id']; data: Partial<DriverInput> };
 
 export const DriverFormSchema = z.object({
   firstname: z.string().trim().min(1, 'First name is required'),
@@ -44,6 +44,12 @@ type AddFormProps = {
 //   submitHandler: (data: DriverFormValues) => void | Promise<void>;
 // }
 
+type UpdateFormProps = {
+  driver: Driver;
+  submitHandler: (data: DriverFormValues) => void;
+  isPending: boolean;
+};
+
 export type {
   Driver,
   DriverInput,
@@ -52,4 +58,5 @@ export type {
   DriverFormInput,
   DriverFormValues,
   AddFormProps,
+  UpdateFormProps,
 };
