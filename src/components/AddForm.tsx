@@ -1,7 +1,6 @@
-import { useForm } from 'react-hook-form';
+import { TextFieldElement, useForm } from 'react-hook-form-mui';
 import { zodResolver } from '@hookform/resolvers/zod';
 
-import { TextFieldElement } from 'react-hook-form-mui';
 import { Button, Container, Typography, CircularProgress } from '@mui/material';
 
 import FormRow from './FormRow';
@@ -21,7 +20,7 @@ const defaultValues: DriverFormInput = {
 };
 
 export default function AddForm({ submitHandler, isPending }: AddFormProps) {
-  console.log('isPending', isPending);
+  // console.log('isPending', isPending);
   const {
     handleSubmit,
     reset,
@@ -39,7 +38,7 @@ export default function AddForm({ submitHandler, isPending }: AddFormProps) {
         Add Driver
       </Typography>
       <Typography sx={{ color: '#4b6159', mb: 3 }}>
-        Fill in the details below to create a new user.
+        Fill in the details below to create a new driver.
       </Typography>
 
       <form onSubmit={handleSubmit(submitHandler)} noValidate>
